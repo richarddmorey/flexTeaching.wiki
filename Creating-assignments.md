@@ -34,7 +34,7 @@ The settings for each assignment are contained in a file called `_assignment.yml
 | init            | **No**    | String, name of function | The function to run before compiling the assignment (typically producing data sets, results, etc) |
 | html-gen        | **No**    | String, name of function | The function to compile the html from the markdown |
 | buttons         | Yes       | String, name of list | A list of lists, each element of which contains details of buttons to create for the assignment |
-on-load | Yes | String (probably multiline) | javascript code to run when the assignment loads |
+on-load | Yes | String (probably multiline) | javascript code to run when the assignment loads. This string will be interpolated with [glue::glue](https://glue.tidyverse.org/reference/glue.html) |
 
 ### Assignment markdown
 
