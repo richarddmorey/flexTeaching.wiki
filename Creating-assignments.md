@@ -26,8 +26,8 @@ The settings for each assignment are contained in a file called `_assignment.yml
 | note            | Yes       | String | An optional note describing the assignment, etc |
 | category        | Yes       | String | A category/group name for the menu |
 | sortkey         | Yes       | String | The key to use in sorting assignment within the menu |
-| hide_before     | Yes       | String parsable by [`base::strptime`](https://stat.ethz.ch/R-manual/R-patched/library/base/html/strptime.html) using the default format "%Y-%m-%d %H:%M:%S"| Hide the assignment before this date. It will not appear in the menu, but it will still be accessible (unless restricted) |
-| restrict_before | Yes       |  String parsable by [`base::strptime`](https://stat.ethz.ch/R-manual/R-patched/library/base/html/strptime.html) using the default format "%Y-%m-%d %H:%M:%S"| Restrict (make inaccessible) the assignment before this date. It will still appear in the menu (unless hidden) |
+| hide_before     | Yes       | String parsable by [`base::strptime`](https://stat.ethz.ch/R-manual/R-patched/library/base/html/strptime.html) | Hide the assignment before this date. It will not appear in the menu, but it will still be accessible (unless restricted). The default date format is "%Y-%m-%d %H:%M:%S %z" but is configurable in the package options |
+| restrict_before | Yes       |  String parsable by [`base::strptime`](https://stat.ethz.ch/R-manual/R-patched/library/base/html/strptime.html) | Restrict (make inaccessible) the assignment before this date. It will still appear in the menu (unless hidden). The default date format is "%Y-%m-%d %H:%M:%S %z" but is configurable in the package options |
 | seed-salt       | Yes       | String | Salt to use for creating the assignment seed from the master seed |
 | data-salt       | Yes       | String | Additional salt to use when compiling the assignment |
 | source          | Yes       | Array of file names | R files to `source()` into the environment |
