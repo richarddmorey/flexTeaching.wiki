@@ -42,7 +42,7 @@ The function referenced by the `html-gen` settings must take two arguments, `pat
 
 | Argument        |Content | Description |
 |:----------------|:----------|:---------|
-| path            | String    |  The full path, including file name, of the Rmd file to be rendered |
+| path            | String    |  The full path to the assignment folder in which `index.Rmd` resides |
 | envir           | Environment | An environment in which to render the document. The environment will contain an object called `.flexteach_solutions`, which will be a logical value indicating whether solutions are to be rendered, and `.flexteach_info`, which is the return value of the `init` function (a list object). |
 
 The function should return the full path to a file containing the HTML content (without `<head>` content).
