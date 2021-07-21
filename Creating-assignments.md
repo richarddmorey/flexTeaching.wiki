@@ -36,6 +36,16 @@ The settings for each assignment are contained in a file called `_assignment.yml
 | buttons         | Yes       | String, name of list | A list of lists, each element of which contains details of buttons to create for the assignment |
 on-load | Yes | String (probably multiline) | javascript code to run when the assignment loads. This string will be interpolated with [`glue::glue`](https://glue.tidyverse.org/reference/glue.html) |
 
+#### The `html-gen` function
+
+The function referenced by the `html-gen` settings must take two arguments and return a file name containing the HTML code result.
+
+Here is one example:
+
+```
+
+```
+
 ### Assignment markdown
 
 The main source markdown is contained in a file called `index.Rmd`. This should be a plain Rmarkdown file with no YAML header.
