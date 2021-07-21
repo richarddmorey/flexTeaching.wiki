@@ -38,11 +38,26 @@ on-load | Yes | String (probably multiline) | javascript code to run when the as
 
 #### The `html-gen` function
 
-The function referenced by the `html-gen` settings must take two arguments and return a file name containing the HTML code result.
+The function referenced by the `html-gen` settings must take two arguments, `path` and `envir`, and return a file name containing the HTML code result.
 
-Here is one example:
+| Argument        |Content | Description |
+|:----------------|:----------|:---------|
+| path            | String    |  The full path, including file name, of the Rmd file to be rendered |
+| envir           | Environment | An environment in which to render the document. The environment will contain an object called `.flexteach_solutions`, which will be a logical value indicating whether solutions are to be rendered, and `.flexteach_info`, which is the return value of the `init` function (a list object). |
+
+The function should return the full path to a file containing the HTML content (without `<head>` content).
+
+Here is one example, using :
 
 ```
+compile_assignment_html <- function(path, envir = new.env(), ...){
+  tmpfn = tempfile(fileext = ".html")
+  input = file.path(path, "index.Rmd")
+  output_format = rmarkdown::html_fragment(pandoc_args = c("--metadata", "title= " ) )
+  rmarkdown::render(input = input, output_format = output_format, output_file = tmpfn, 
+                    envir = envir, quiet = TRUE, ...)
+  return(tmpfn)
+}
 
 ```
 
