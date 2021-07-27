@@ -13,6 +13,17 @@ install.packages(c('devtools','rsconnect'))
 
 Your flexTeaching assignments will be stored in a private repository on [github](https://github.com/), edited with Rstudio, and installed to [shinyapps.io](https://www.shinyapps.io/). The following guide will get you up and running with a "default" installation of flexTeaching.
 
+Here's the basic outline of the workflow:
+* Create a private copy of flexTeaching on github.
+* Fork the private copy to your local computer.
+* Edit the assignments.
+* Push the edited package back to the github private repository.
+* Install the package to your local computer from github.
+* Deploy the app to shinyapps.io.
+
+The following covers all aspects of the above in detail.
+
+
 ## 1. Create a github account
 
 flexTeaching is an R package that will be installed from github and then deployed to the server. A github account will be used to store your flexTeaching assignments and to log into [shinyapps.io](https://www.shinyapps.io/). 
