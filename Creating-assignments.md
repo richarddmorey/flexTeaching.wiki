@@ -36,6 +36,7 @@ The settings for each assignment are contained in a file called `_assignment.yml
 | buttons         | Yes       | String, name of list | A list of lists, each element of which contains details of buttons to create for the assignment |
 on-load | Yes | String (probably multiline) | javascript code to run when the assignment loads. This string will be interpolated with [`glue::glue`](https://glue.tidyverse.org/reference/glue.html) |
 | exam | Yes | Boolean | If an assignment is marked as an exam, then it is unavailable in practice mode (unless the correct secret is entered) |
+| exam_practice | Yes | Boolean | If true, the exam can be seen in practice mode if the secret entered is consistent with the one generated from the master seed |
 
 #### The `html-gen` function
 
