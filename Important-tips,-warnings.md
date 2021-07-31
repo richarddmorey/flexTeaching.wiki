@@ -1,4 +1,4 @@
-
+*This content is relevant to flexTeaching version 0.2+.*
 
 ## Tips
 
