@@ -1,6 +1,6 @@
 # Creating assignments
 
-*This content is relevant to flexTeaching version 0.2.*
+*This content is relevant to flexTeaching version 0.2+.*
 
 ## Assignment structure
 
