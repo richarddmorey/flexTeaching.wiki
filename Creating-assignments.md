@@ -35,6 +35,7 @@ The settings for each assignment are contained in a file called `_assignment.yml
 | html-gen        | Yes   | String, name of function | The function to compile the html from the markdown. If not given, defaults to `flexTeaching:::compileAssignmentHtmlDefault` |
 | buttons         | Yes       | String, name of list | A list of lists, each element of which contains details of buttons to create for the assignment |
 on-load | Yes | String (probably multiline) | javascript code to run when the assignment loads. This string will be interpolated with [`glue::glue`](https://glue.tidyverse.org/reference/glue.html) |
+| exam | Yes | Boolean | If an assignment is marked as an exam, then it is unavailable in practice mode (unless the correct secret is entered) |
 
 #### The `html-gen` function
 
@@ -55,6 +56,7 @@ compile_assignment_html <- function(path, envir = new.env(), ...){
   input = file.path(path, "index.Rmd")
   output_format = rmarkdown::html_fragment(pandoc_args = c("--metadata", "title= " ) )
   rmarkdown::render(input = input, output_format = output_format, output_file = tmpfn, 
+                    intermediates_dir = dirname(tmpfn),
                     envir = envir, quiet = TRUE, ...)
   return(tmpfn)
 }
