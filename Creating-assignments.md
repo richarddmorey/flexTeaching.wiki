@@ -25,7 +25,7 @@ The settings for each assignment are contained in a file called `_assignment.yml
 | version         | Yes       | String | Version of the assignment |
 | note            | Yes       | String | An optional note describing the assignment, etc. This will be ignored. |
 | category        | Yes       | String | A category/group name for the menu. If not given, the category will be " " (a string with a single space). Categories will be shown in alphabetical order. |
-| sortkey         | Yes       | Integer| The key to use in sorting assignment within the menu. If not given, the sortkey will be set to `Inf` (so will appear last). |
+| sortkey         | Yes       | Integer (default: `Inf`) | The key to use in sorting assignment within the menu. If not given, the sortkey will be set to `Inf` (so will appear last). |
 | hide_before     | Yes       | String parsable by [`base::strptime`](https://stat.ethz.ch/R-manual/R-patched/library/base/html/strptime.html) | Hide the assignment before this date. It will not appear in the menu, but it will still be accessible (unless restricted). The default date format is "%Y-%m-%d %H:%M:%S %z" but is configurable in the package options |
 | restrict_before | Yes       |  String parsable by [`base::strptime`](https://stat.ethz.ch/R-manual/R-patched/library/base/html/strptime.html) | Restrict (make inaccessible) the assignment before this date. It will still appear in the menu (unless hidden). The default date format is "%Y-%m-%d %H:%M:%S %z" but is configurable in the package options |
 | seed-salt       | Yes       | String | Salt to use for creating the assignment seed from the master seed |
@@ -35,8 +35,8 @@ The settings for each assignment are contained in a file called `_assignment.yml
 | html-gen        | Yes   | String, name of function | The function to compile the html from the markdown. If not given, defaults to `flexTeaching:::compileAssignmentHtmlDefault` |
 | buttons         | Yes       | String, name of list | A list of lists, each element of which contains details of buttons to create for the assignment |
 on-load | Yes | String (probably multiline) | javascript code to run when the assignment loads. This string will be interpolated with [`glue::glue`](https://glue.tidyverse.org/reference/glue.html) |
-| exam | Yes | Boolean | If an assignment is marked as an exam, then it is unavailable in practice mode (unless the correct secret is entered) |
-| exam_practice | Yes | Boolean | If true, the exam can be seen in practice mode if the secret entered is consistent with the one generated from the master seed |
+| exam | Yes | Boolean (default: false) | If an assignment is marked as an exam, then it is unavailable in practice mode (unless the correct secret is entered) |
+| exam_practice | Yes | Boolean (default: false) | If true, the exam can be seen in practice mode if the secret entered is consistent with the one generated from the master seed |
 
 #### The `html-gen` function
 
