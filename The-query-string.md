@@ -6,7 +6,7 @@ When accessing a `flexTeaching` shiny app, there are a number of settings you ca
 
 For example, the url:
 ```
-https://myshinyserver.com/appName/solve.Rmd?assignment=summaries&id=3948223&id_disable
+https://myshinyserver.com/appName/app.Rmd?assignment=summaries&id=3948223&id_disable
 ```
 has three query string variables: `assignment`, `id`, and `id_disable`. The flexTeaching app will open with the student ID set to "3948223", and the ID element will be disabled so that the student cannot change it. Additionally, the flexTeaching app will open the "summaries" assignment.
 
