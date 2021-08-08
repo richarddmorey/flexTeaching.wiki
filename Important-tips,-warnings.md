@@ -1,5 +1,7 @@
 *This content is relevant to flexTeaching version 0.2+.*
 
+**Before writing assignments**, read [Mastering Shiny, Chapter 22: Security](https://mastering-shiny.org/scaling-security.html). This will help you avoid pitfalls like writing code that exposes the master secret.
+
 ## Tips
 
 * **Only write to temporary files and folders**. If you write your own functions to compile assignment pages, make sure you write all files to temporary folders (eg, with [`tempdir` or `tempfile`](https://rdrr.io/r/base/tempfile.html)). Some services such as [shinyapps.io](https://www.shinyapps.io/) restrict permissions to write to particular folders, so your app may fail if you try to write to a non-temp folder.<br/>&nbsp;
