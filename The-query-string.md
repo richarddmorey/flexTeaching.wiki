@@ -25,6 +25,7 @@ The following tables list all the available query string variables and what they
 | `format_disable` | N/A | If this variable is in the query string, then the format dropdown box is disabled. |
 | `assignment`  | String  | The shortname of an assignment to display |
 | `assignment_disable` | N/A | If this variable is in the query string, then the assignment dropdown box is disabled. |
+| `cache`       | N/A     | Start in cache mode. In this mode, currently unavailable documents are still generated and cached. |
 | `id` | String | The student ID |
 | `id_disable`  | N/A | If this variable is in the query string, then the student ID text box is disabled. |
 | `category`    | String | A [POSIX regular expression](https://en.wikibooks.org/wiki/Regular_Expressions/POSIX_Basic_Regular_Expressions); only assignments matching the category regular expression will be shown. (Make sure you [URL encode](https://meyerweb.com/eric/tools/dencoder/) the regular expression, in case it contains special characters like "&" )
@@ -34,5 +35,5 @@ The following tables list all the available query string variables and what they
 | `masterseed_disable`  | N/A | If this variable is in the query string, then the Master seed text box is disabled. |
 | `solutions` | N/A | If this variable is in the query string, then the solutions checkbox is checked by default. |
 | `solutions_disable`  | N/A | If this variable is in the query string, then the Solutions checkbox is disabled. |
-|
+
 
