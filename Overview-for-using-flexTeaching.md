@@ -47,48 +47,111 @@ GITHUB_PAT=YOUR_GITHUB_PAT
 
 ## 3. [Create a private repository](https://docs.github.com/en/get-started/quickstart/create-a-repo) on github.
 
-You can call it whatever you like. We'll refer to it here as `yourusername/privateFlex`.
+You can call it whatever you like. We'll refer to it here as `yourusername/privateFlexAssignments`.
 
-## 4. Create a new fork of your private repository on your local computer.
+## 4. Install the latest flexTeaching
 
-## 5. Grab the latest version of flexTeaching as a zip file.
+```
+devtools::install_github('richarddmorey/flexTeaching')
+```
 
-## 6. Unzip into the local folder containing your private repository.
+## 5. Create a new fork of your private repository on your local computer.
 
-This will create a new copy of flexTeaching.
+## 6. Grab the latest version of `flexTeaching_assignments` as a zip file.
+
+1. https://github.com/richarddmorey/flexTeaching_assignments/
+2. Click "Code"
+3. Click "Download as zip"
+
+## 7. Unzip into the local folder containing your private repository.
+
+This will create a new copy of the demo flexTeaching assignments.
 
 It is at this point that you would edit the assignments, but for the purposes of this tutorial we'll just keep the default assignments.
 
-## 7. Push your local copy of flexTeaching to your private repository on github
+## 8. Push your local copy of the flexTeaching assignments to your private repository on github
 
-## 8. Install your private version of `flexTeaching` with the `devtools` package
+## 9. Install your private version of the flexTeaching demo assignments with the `devtools` package
 
 ```
-devtools::install_github(`yourusername/privateFlex`, dependencies = TRUE)
+devtools::install_github(`yourusername/privateFlexAssignments`, dependencies = TRUE)
 ```
 
-## 9. Configure shinyapps.io
+## 10. Test the assignments
 
-We'll put our copy of flexTeaching on `shinyapps.io`, but first we need to configure it.
+```
+flexTeaching::pkg_options(assignment_pkg = 'FTassignments')
+flexTeaching::launchApp()
+```
+
+
+# Using shinyapps.io
+
+You can also push to a shiny server like `shinyapps.io`
+
+## 1. Configure shinyapps.io
+
+We'll put our copy of flexTeaching with the assignments on `shinyapps.io`, but first we need to configure it.
 
 1. Log into [shinyapps.io] with your github credentials.
 2. Go to the Dashboard
 3. Under "Account/Profile/GitHub Authentication" enable "Private repository access"
 4. Under "Tokens" click "Add a token"
 5. Click "Show token", then "Copy to clipboard"
-6. Paste the R code into R, under your local `privateFlex` project. This will enable you to deploy apps.
+6. Paste the R code into R. this will enable you to deploy apps.
+7. Add your GitHub PAT token.
 
+## 2. Grab a copy of flexTeaching
 
-## 10. Deploy `flexTeaching` to `shinyapps.io`
+1. https://github.com/richarddmorey/flexTeaching
+2. Click "Code"
+3. Click "Download as zip"
+4. Unzip 
+5. Open the project
+6. Open 'inst/app/.Rprofile'
+7. Add the line 
+
+## 3. Create a private copy of the flexTeaching repository
+
+## 4. Edit the master seed in `inst/app/secret`
+
+## 5. Edit the option `assignment_pkg` to match your assignments package name
+
+In `R/pkg_options.R`
+
+## 6. Open `inst/app/children/setup.Rmd`
+
+Change options here, load your own package library
+
+## 7. Push all changes back to GitHub
+
+## 8. Install both your secret packages from GitHub
+
+Using `devtools`
+
+## 9. Deploy `inst/app/app.Rmd` and all support files in that folder to `shinyapps.io`
 
 In R, in your local `flexTeaching` project, run
 
 ```
+
+library(dplyr)
+
+# Create list of files to deploy, while skipping unnecessary files
+here::here('inst/app/') %>% 
+  dir(all.files = TRUE, recursive = TRUE, full.names = FALSE) %>%
+  data.frame(dir = .) %>%
+  filter(!grepl(x = dir, pattern = 'rsconnect|cache')) %>%
+  pull(dir) -> manifest
+
 rsconnect::deployApp(
+  appName = 'privateFlexTeach', # For example
+  appFiles = manifest,
   appDir = here::here('inst/app/'),
-  appPrimaryDoc = 'solve.Rmd',
-  appName = 'privateFlex'
-)
+  appPrimaryDoc = 'app.Rmd',
+  forceUpdate = TRUE,  
+  logLevel = 'verbose'
+  )
 ```
 
 
